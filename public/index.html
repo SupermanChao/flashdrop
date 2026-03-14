@@ -1264,6 +1264,22 @@
       const debugPanel = document.getElementById('debug-panel');
       const toggleDebug = document.getElementById('toggle-debug');
 
+      // ── CLIPBOARD ──────────────────────────────────────────────────────────────
+      async function copyToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          // 降级方案：HTTP 非 localhost 下 clipboard API 被拒时使用
+          const el = document.createElement('textarea');
+          el.value = text;
+          el.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+          document.body.appendChild(el);
+          el.select();
+          document.execCommand('copy');
+          document.body.removeChild(el);
+        }
+      }
+
       // ── TOAST ──────────────────────────────────────────────────────────────────
       let toastTimer = null;
       function showToast(msg, duration = 3000) {
@@ -1597,7 +1613,7 @@
         </div>
       </div>`;
         card.querySelector('.copy-btn').addEventListener('click', () => {
-          navigator.clipboard.writeText(text).then(() => {
+          copyToClipboard(text).then(() => {
             const btn = card.querySelector('.copy-btn');
             const orig = btn.innerHTML;
             btn.innerHTML = '✓ 已复制';
@@ -1680,7 +1696,7 @@
       let copyTimer = null;
       copyIdBtn.addEventListener('click', () => {
         if (!myId) return;
-        navigator.clipboard.writeText(myId).then(() => {
+        copyToClipboard(myId).then(() => {
           copyIcon.style.display = 'none';
           copyCheck.style.display = '';
           clearTimeout(copyTimer);
