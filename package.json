@@ -1,0 +1,40 @@
+{
+  "name": "flashdrop",
+  "version": "1.0.0",
+  "description": "Zero-config P2P file & text transfer via WebRTC — LAN drop zone",
+  "main": "server.js",
+  "bin": {
+    "flashdrop": "bin/flashdrop.js"
+  },
+  "files": [
+    "bin/",
+    "public/",
+    "server.js"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "webrtc",
+    "p2p",
+    "file-transfer",
+    "lan",
+    "airdrop"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/flashdrop.git"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/flashdrop#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/flashdrop/issues"
+  }
+}
